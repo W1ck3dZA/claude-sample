@@ -1,0 +1,17 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: claude-sample-web
+    ports:
+      - "8090:80"
+    networks:
+      - local-bridge
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    restart: unless-stopped
+
+networks:
+  local-bridge:
+    driver: bridge
+    name: local-bridge
+    external: true
